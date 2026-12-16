@@ -3,14 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Entrenador Piper Arrow III v2 — Escuela de vuelo</title>
+<title>Entrenador Piper Arrow III v10 — Escuela de vuelo</title>
+<meta name="claude:search" content="Simulador de vuelo en 3D del Piper Arrow III (PA-28R-201): ala baja, tren retráctil, hélice de paso constante, con cabina, mapa y lecciones guiadas. Modelo contrastado con el manual de vuelo (POH). Se pilota con ratón, teclado, pantalla táctil o mando.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#120d0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Arrow">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="three.min.js"></script>
+<script>if(typeof THREE==="undefined"){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"><\/script>');}</script>
 <style>
 :root{
   --bg:#0a0a0c; --panel:#18181c; --panel2:#121215;
@@ -285,6 +287,7 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
 #ctrlOverlay .pedal .strip:nth-child(2){top:12px !important}
 #ctrlOverlay .pedal .strip:nth-child(3){top:19px !important}
 #ctrlOverlay .row button{padding:6px 4px; min-width:0; font-size:9px}
+#ctrlOverlay .assistRow button.dis{opacity:.4}
 #ctrlOverlay .levers{gap:10px; padding:0}
 #ctrlOverlay .lever{height:112px}
 #ctrlOverlay .leverWrap label{font-size:7px}
@@ -468,6 +471,90 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
   #ctrlOverlay .lever{height:50px}
   #ctrlOverlay .row button{padding:2px 4px}
 }
+
+/* ---------- escritorio / tele: vista 3D grande y panel de mandos lateral ---------- */
+@media (min-width:1000px) and (min-aspect-ratio:4/3){
+  body{flex-direction:row}
+  #stage{flex:1 1 0; min-width:0; min-height:0}
+  #panel{flex:0 0 clamp(390px,28vw,500px); width:clamp(390px,28vw,500px); height:100vh; height:100dvh; max-height:none; overflow:hidden;
+         border-top:0; border-left:3px solid #c0301c; box-shadow:-6px 0 24px rgba(0,0,0,.5); padding:8px 10px 10px}
+  #ctrlOverlay{flex-direction:column; gap:6px; margin-bottom:6px}
+  #ctrlFlight,#ctrlEngine{flex:0 0 auto; width:100%}
+  #ctrlOverlay .yokeArea,#ctrlOverlay .yokeArea.stick{height:150px}
+  #ctrlOverlay #yokeVisual svg{width:150px; height:78px}
+  #ctrlOverlay .lever{height:124px}
+  #ctrlOverlay .pedalArea{height:44px}
+  #ctrlOverlay #stickRing{--ring:112px}
+  #ctrlOverlay #stickKnob{width:46px; height:46px; margin:-23px 0 0 -23px}
+  .grid{overflow-y:auto; overflow-x:hidden; flex:1 1 auto; min-height:0}
+  .col{flex:1 1 100%; min-width:0}
+}
+
+/* ==========================================================================
+   PIEL v9 · ARROW — aviación general analógica de los años 70
+   (solo color, tipografía y acabado; la disposición de los mandos no cambia)
+   ========================================================================== */
+:root{
+  --bg:#120d0a; --panel:#241a13; --panel2:#19120d;
+  --ink:#f4e9d3; --ink2:#ad9c82; --accent:#e9a23b; --accent2:#d9663a;
+  --ok:#93d17c; --warn:#f2c14e; --bad:#e5573f; --bd:#4d3b2c;
+  --mono:"Courier New",Courier,ui-monospace,monospace;
+  --ui:"Gill Sans","Gill Sans MT",Optima,Candara,"Trebuchet MS",system-ui,sans-serif;
+}
+body{font-family:var(--ui); background:#120d0a}
+#panel{
+  border-top:4px solid #b6532c;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,235,200,.018) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,#2b2017,#17100b);
+}
+.card{
+  background:linear-gradient(180deg,#201710,#17100b); border:1px solid #54402f; border-radius:4px;
+  box-shadow:inset 0 1px 0 rgba(255,225,180,.06), 0 1px 0 #0a0705;
+}
+.card h4{border-left:0; padding-left:0; color:#e9a23b; font-family:var(--ui); font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  border-bottom:1px solid #54402f; padding-bottom:3px; margin-bottom:5px}
+button{
+  border-radius:3px; background:linear-gradient(180deg,#2a2018,#1a130d); border:1px solid #5b4634; color:#d9c8a8;
+  font-family:var(--ui); font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,225,180,.08), 0 1px 0 #0a0705;
+}
+button:hover{border-color:#8a6a4a; color:#f4e9d3}
+button:active{background:#120c08; box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+button.on{background:linear-gradient(180deg,#5a3d17,#3f2a10); color:#ffd88a; border-color:#e9a23b;
+  box-shadow:inset 0 0 10px rgba(233,162,59,.25), 0 0 0 1px rgba(233,162,59,.25)}
+button.warn.on{background:#5a1d12; color:#ffb8a8; border-color:#e5573f}
+.tel{gap:4px}
+.tel div{background:#120c08; border:1px solid #4a3828; border-radius:3px}
+.tel b{color:#ffd88a; font-family:var(--mono)}
+.tel span{color:#ad9c82; letter-spacing:1px; text-transform:uppercase}
+#gaugePanel{
+  border:2px solid #75604a; border-bottom:3px solid #b6532c; border-radius:7px;
+  background:linear-gradient(180deg,#2d2218,#120c08);
+  box-shadow:0 8px 24px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,235,200,.12), inset 0 0 18px rgba(0,0,0,.55);
+  backdrop-filter:none;
+}
+.gauge span{color:#b8a688; letter-spacing:1.2px; font-family:var(--ui)}
+.gauge span b{color:#f4e9d3; font-family:var(--mono)}
+.gauge canvas{box-shadow:0 0 0 2px #8c7860, 0 0 0 4px #2a2018, inset 0 0 6px #000}
+#mapBox{border:2px solid #75604a; border-radius:5px; box-shadow:0 4px 14px rgba(0,0,0,.6)}
+#lessonBox,.mCard,.modal .mCard{background:linear-gradient(180deg,#2b2017,#17100b); border:1px solid #6a5340; border-radius:5px}
+#lsHead,#lsTitle{color:#e9a23b; font-family:var(--ui); letter-spacing:2px; text-transform:uppercase}
+.mCard h3,.mCard h4{color:#e9a23b; font-family:var(--ui); letter-spacing:2px; text-transform:uppercase}
+.lever{border-radius:10px; border:1px solid #5b4634; background:linear-gradient(180deg,#0d0805,#1c140e)}
+.leverWrap label{color:#b8a688; letter-spacing:1px; font-family:var(--ui)}
+#coach,#radioBox{border-radius:4px; border-color:#6a5340}
+.setRow b{color:#e9a23b}
+.yokeArea{border-radius:8px; background:linear-gradient(180deg,#120c08,#1d150f); border:1px solid #54402f}
+.pedal{border-radius:3px}
+#btnViewFloat,#btnResetFloat{border-radius:4px; background:rgba(26,18,12,.82); border-color:#a8895f; color:#f4e9d3; font-family:var(--ui); letter-spacing:1.5px}
+*::-webkit-scrollbar-thumb{background:#5b4634}
+@media(max-width:520px){
+  button,#ctrlOverlay .row button{letter-spacing:.15px !important}
+  .gauge span{letter-spacing:.2px !important; white-space:nowrap}
+  .card h4{letter-spacing:1px}
+}
+@media(max-width:520px){ #ctrlOverlay .row button{font-size:8px !important; padding-left:2px !important; padding-right:2px !important; white-space:nowrap} }
 </style>
 </head>
 <body>
@@ -549,7 +636,7 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
 </g></svg><div class="hint3d">Arrastra para girar el avión</div><h3>Piper PA-28R-201 Arrow III</h3><div class="sub">Monomotor de cuatro plazas con tren retráctil y hélice de velocidad constante</div></div>
   <div class="brief"><b>Formación avanzada.</b> Para pasar a tren retráctil y hélice de velocidad constante («avión complejo») y hacer travesías más rápidas.</div>
   <div class="stats"><div><b>4</b><span>PLAZAS</span></div><div><b>200 hp</b><span>MOTOR</span></div><div><b>≈ 135 kt</b><span>CRUCERO</span></div><div><b>1 247 kg</b><span>PESO MÁX.</span></div><div><b>≈ 16 000 ft</b><span>TECHO</span></div><div><b>Retráctil</b><span>TREN</span></div></div>
-  <details><summary>ESTRUCTURA</summary><div><ul class="fl"><li><b>Monoplano de ala baja</b> cantilever (sin montantes), de aluminio, de planta ahusada (introducida en el Arrow III): entra en pérdida de forma suave.</li><li>Fuselaje <b>semimonocasco de aleación</b>; perfil semiláminar y larguero principal que pasa bajo el piso de la cabina.</li><li><b>Estabilador</b> de profundidad monobloque con aleta antiservo (el estabilador entero se mueve), en lugar de timón de profundidad.</li><li>Flaps de palanca manual con cuatro posiciones: 0 – 10 – 25 – 40°.</li><li>Cabina cerrada de cuatro plazas con puerta de acceso a la derecha.</li></ul></div></details><details><summary>TREN, MANDOS Y SISTEMAS</summary><div><ul class="fl"><li><b>Tren triciclo retráctil hidráulico</b>: palanca en cabina, bomba eléctrica, tres luces verdes de «tren abajo y blocado»; tren de emergencia por gravedad.</li><li><b>Autoextensión del tren</b> con baja presión de admisión y baja velocidad, y bocina de aviso de tren no extendido.</li><li>Mandos mecánicos por cables; compensador del estabilador con rueda.</li><li>Dos depósitos de ala con selector de combustible; bomba eléctrica auxiliar para el arranque y los cambios de depósito.</li></ul></div></details><details><summary>MOTOR Y HÉLICE</summary><div><dl class="spec"><dt>Motor</dt><dd>Lycoming IO-360-C1C6, 4 cilindros opuestos, inyección</dd><dt>Potencia</dt><dd>200 hp (149 kW) a 2 700 rpm</dd><dt>Hélice</dt><dd>Bipala de <b>velocidad constante</b> (palanca de hélice 1 800–2 700 rpm)</dd><dt>Mandos de motor</dt><dd>Gases (presión de admisión MP), hélice, mezcla</dd></dl></div></details><details><summary>DIMENSIONES Y PESOS</summary><div><dl class="spec"><dt>Envergadura</dt><dd>10,82 m (35 ft 5 in)</dd><dt>Longitud</dt><dd>7,52 m</dd><dt>Superficie alar</dt><dd>15,79 m² (170 ft²)</dd><dt>Peso máx. al despegue</dt><dd>1 247 kg (2 750 lb)</dd><dt>Combustible</dt><dd>272 L utilizables (2 × 136 L, 72 gal US)</dd></dl></div></details><details><summary>VELOCIDADES (KT, IAS)</summary><div><dl class="spec"><dt>Pérdida Vs0 / Vs1</dt><dd>55 / 60</dd><dt>Rotación Vr</dt><dd>63</dd><dt>Mejor ángulo Vx / régimen Vy</dt><dd>78 / 90</dd><dt>Mejor planeo</dt><dd>79</dd><dt>Aproximación final</dt><dd>70</dd><dt>Flaps máx. Vfe</dt><dd>103</dd><dt>Maniobra Va</dt><dd>118</dd><dt>Tren: extender / retraer Vle · Vlo</dt><dd>Vle 129 · Vlo 129 bajar / 107 subir</dd><dt>Crucero normal Vno / Vne</dt><dd>146 / 183</dd></dl></div></details><details><summary>PRESTACIONES</summary><div><dl class="spec"><dt>Velocidad de crucero</dt><dd>≈ 135 kt TAS (75 % de potencia)</dd><dt>Régimen de ascenso</dt><dd>≈ 830 ft/min al nivel del mar</dd><dt>Techo de servicio</dt><dd>≈ 16 000 ft</dd><dt>Carrera de despegue</dt><dd>≈ 235 m (770 ft); ≈ 490 m hasta 50 ft</dd><dt>Autonomía</dt><dd>≈ 5–6 h (aprox.)</dd></dl></div></details><details><summary>EN EL SIMULADOR</summary><div><p>Calibrado con el POH para 2 750 lb y nivel del mar. Inercias, geometría del tren y coeficientes de momentos son estimaciones; el menú Ajustes permite recalibrar.</p></div></details>
+  <details><summary>ESTRUCTURA</summary><div><ul class="fl"><li><b>Monoplano de ala baja</b> cantilever (sin montantes), de aluminio, de planta ahusada (introducida en el Arrow III): entra en pérdida de forma suave.</li><li>Fuselaje <b>semimonocasco de aleación</b>; perfil semiláminar y larguero principal que pasa bajo el piso de la cabina.</li><li><b>Estabilador</b> de profundidad monobloque con aleta antiservo (el estabilador entero se mueve), en lugar de timón de profundidad.</li><li>Flaps de palanca manual con cuatro posiciones: 0 – 10 – 25 – 40°.</li><li>Cabina cerrada de cuatro plazas con puerta de acceso a la derecha.</li></ul></div></details><details><summary>TREN, MANDOS Y SISTEMAS</summary><div><ul class="fl"><li><b>Tren triciclo retráctil hidráulico</b>: palanca en cabina, bomba eléctrica, tres luces verdes de «tren abajo y blocado»; tren de emergencia por gravedad.</li><li><b>Autoextensión del tren</b> con baja presión de admisión y baja velocidad, y bocina de aviso de tren no extendido.</li><li>Mandos mecánicos por cables; compensador del estabilador con rueda.</li><li>Dos depósitos de ala con selector de combustible; bomba eléctrica auxiliar para el arranque y los cambios de depósito.</li></ul></div></details><details><summary>MOTOR Y HÉLICE</summary><div><dl class="spec"><dt>Motor</dt><dd>Lycoming IO-360-C1C6, 4 cilindros opuestos, inyección</dd><dt>Potencia</dt><dd>200 hp (149 kW) a 2 700 rpm</dd><dt>Hélice</dt><dd>Bipala de <b>velocidad constante</b> (palanca de hélice 1 800–2 700 rpm)</dd><dt>Mandos de motor</dt><dd>Gases (presión de admisión MP), hélice, mezcla</dd></dl></div></details><details><summary>DIMENSIONES Y PESOS</summary><div><dl class="spec"><dt>Envergadura</dt><dd>10,82 m (35 ft 5 in)</dd><dt>Longitud</dt><dd>7,52 m</dd><dt>Superficie alar</dt><dd>15,79 m² (170 ft²)</dd><dt>Peso máx. al despegue</dt><dd>1 247 kg (2 750 lb)</dd><dt>Combustible</dt><dd>272 L utilizables (2 × 136 L, 72 gal US)</dd></dl></div></details><details><summary>VELOCIDADES (KT, IAS)</summary><div><dl class="spec"><dt>Pérdida Vs0 / Vs1</dt><dd>55 / 60</dd><dt>Rotación Vr</dt><dd>63</dd><dt>Mejor ángulo Vx / régimen Vy</dt><dd>78 / 90</dd><dt>Mejor planeo</dt><dd>79</dd><dt>Aproximación final</dt><dd>70</dd><dt>Flaps máx. Vfe</dt><dd>103</dd><dt>Maniobra Va</dt><dd>118</dd><dt>Tren: extender / retraer Vle · Vlo</dt><dd>Vle 129 · Vlo 129 bajar / 107 subir</dd><dt>Crucero normal Vno / Vne</dt><dd>146 / 183</dd></dl></div></details><details><summary>PRESTACIONES</summary><div><dl class="spec"><dt>Velocidad de crucero</dt><dd>≈ 135 kt TAS (75 % de potencia)</dd><dt>Régimen de ascenso</dt><dd>≈ 790–840 ft/min al nivel del mar (2 750 lb, 90 KIAS)</dd><dt>Techo de servicio</dt><dd>≈ 16 000 ft</dd><dt>Carrera de despegue</dt><dd>POH, 2 600 lb, 1 900 ft, 20 °C, 4 kt de cara: 1 125 ft con flaps 25° (1 850 ft sobre 50 ft); 1 950 ft con flaps 0° (2 550 ft)</dd><dt>Autonomía</dt><dd>≈ 5–6 h (aprox.)</dd></dl></div></details><details><summary>EN EL SIMULADOR</summary><div><p>Desde la v7 el modelo se contrasta con el POH del PA-28R-201 (informe VB-1612, sección 5) a 2 750 lb. Errores frente al manual: crucero (TAS) ≈ 3 %, consumo ≈ 1 %, ascenso ≈ 5 %, pérdida &lt; 2 %, rodadura de aterrizaje ≈ 0 % (distancia total −9 %), planeo ≈ 9 : 1; despegue con flaps 25° ≈ +2 % y sin flaps −16 % en la rodadura. Inercias, geometría del tren y coeficientes de momentos siguen siendo estimaciones. No es un simulador homologado.</p></div></details>
   <label class="setRow chk" style="margin-top:10px"><input type="checkbox" id="infoNo"> <span>No mostrar al iniciar</span></label>
   <button class="startBtn" onclick="Info.close()">EMPEZAR A VOLAR</button>
 </div></div>
@@ -596,7 +683,14 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
           <div class="pedal" id="pedalR"><div class="strip" style="top:9px"></div><div class="strip" style="top:19px"></div><div class="strip" style="top:29px"></div></div>
         </div>
 
-        <div class="row" style="margin-top:5px">
+        <div class="row assistRow" style="margin-top:5px">
+          <button id="asCoord" title="Timón automático">TIMÓN A</button>
+          <button id="asLevel" title="Alas niveladas al soltar">ALAS</button>
+          <button id="asTrim" title="Compensador automático">TRIM A</button>
+          <button id="asSpd" title="Mandos más suaves a velocidad alta">VEL</button>
+        </div>
+        <div id="asNote" class="help" style="font-size:9px;min-height:11px;margin:1px 0 0"></div>
+        <div class="row" style="margin-top:3px">
           <button id="btnBrake">FRENOS</button>
           <button id="trimDown" style="flex:0 0 74px">TRIM ▼</button>
           <span style="flex:1;text-align:center;font:700 11px var(--mono);color:var(--ink2)">
@@ -666,6 +760,7 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
         <div class="row">
           <button id="btnGyro">Giroscopio</button>
           <button id="btnGyroC">Centrar</button>
+          <button id="btnOne">1 MANO</button>
         </div>
         <p id="wpInfo" class="help" style="margin-top:6px;font-size:10px">
           Waypoints de práctica. Selecciona «Navegación».
@@ -1693,29 +1788,31 @@ const sign = x => x<0?-1:(x>0?1:0);
    MODELO DE VUELO  (6-DOF simplificado, cuerpo x=adelante, y=derecha, z=abajo)
    Piper PA-28R-201 Arrow III · Lycoming IO-360-C1C6 200 hp · hélice McCauley de paso constante
    Referencia de calibración (peso máximo 2750 lb = 1247 kg, nivel del mar, ISA):
-   Vs1 60 kt · Vs0 55 kt · Vx 78 · Vy 90 (≈830 fpm) · planeo 79 kt · crucero 75 % ≈ 135 kt TAS
-   carrera de despegue ≈ 770 ft · sobre 50 ft ≈ 1600 ft
+   Vs1 60 kt · Vs0 55 kt · Vx 78 · Vy 90 (≈790–840 fpm) · planeo 79 kt · crucero 75 % ≈ 135 kt TAS
+   v7: contrastado con el POH VB-1612 (ver banco-poh/); despegue 1125 ft (flaps 25°) / 1950 ft (flaps 0°) a 2600 lb, 1900 ft, 20 °C
    Las inercias, la geometría del tren y los coeficientes de momentos son ESTIMACIONES
    (no están en el POH): ajusta con la calibración de Ajustes si un instructor lo recomienda.
    ========================================================================== */
 const P = {
+  elevM: 0,              // elevación del aeródromo (m): solo cambia la densidad del aire
   m: 1247, S: 15.79, b: 10.82, c: 1.46, g: 9.81,
   Ix: 1500, Iy: 2200, Iz: 3250,
   Pmax: 149000,          // potencia al eje 200 hp (W)
-  Tstat: 4300,           // límite de tracción estática (N)
-  etaMax: 0.84, etaJ: 0.30, propD: 1.88, // rendimiento de hélice: etaMax·(1−exp(−J/etaJ)), J = V/(n·D)
-  CL0: 0.33, CLa: 4.35, CLe: 0.34, CLf: 0.24,
-  CD0: 0.029, k: 0.0575, CDf: 0.050, CDgear: 0.020,
+  Tstat: 3337,           // límite de tracción estática (N)
+  etaMax: 0.8745, etaJ: 0.5487, propD: 1.88, // rendimiento de hélice: etaMax·(1−exp(−J/etaJ)), J = V/(n·D)
+  CL0: 0.2645, CLa: 4.35, CLe: 0.1824, CLf: 0.2348,
+  CD0: 0.0213, k: 0.0450, CDf: 0.0304, CDgear: 0.0284, CDwm: 0.0841,
+  muRoll: 0.0398, muBrake: 0.4236, ffA: 3.606, ffB: 12.081, pfOff: 0.0330,
   CYb: -0.60, CYr: 0.25,
   Cm0: 0.020, Cma: -1.00, Cme: 0.65, Cmf: -0.10, Cmq: -15,
   Clb: -0.095, Clp: -0.55, Clr: 0.09, Clail: 0.070, Clrud: 0.018,
   Cnb: 0.110, Cnp: -0.035, Cnr: -0.110, Cnail: -0.020, Cnrud: 0.060,
-  alphaStall: 13.3*DEG,
+  alphaStall: 12.61*DEG,
   gearH: 1.10,           // altura del CG con el tren abajo y sin comprimir (m)
   bellyH: 0.50,          // altura del CG con el tren arriba (vientre / antena)
   wingH: 0.95,           // altura del ala sobre el suelo con el CG en el suelo (ala baja)
   gearK: 100000, gearC: 13000,
-  Mrot: 3300,            // momento de cabeceo necesario para levantar la rueda de morro (N·m)
+  Mrot: 2613,            // momento de cabeceo necesario para levantar la rueda de morro (N·m)
   // velocidades de referencia (kt)
   Vs0: 55, Vs1: 60, Vr: 63, Vx: 78, Vy: 90, Vglide: 79, Vapp: 70, Vfe: 103, Va: 118, Vno: 146, Vne: 183,
   Vle: 129, VloDn: 129, VloUp: 107, autoV: 88, autoMP: 14.5
@@ -1730,7 +1827,7 @@ const TANK_L = 136;                    // litros utilizables por depósito (≈ 
    t = palanca de gas 0..1 · V = TAS m/s · hAbs = altura (m) · prop = palanca de hélice 0..1 · mix = mezcla 0..1 */
 function engineAt(t, V, hAbs, prop, mix, o){
   o = o || {};
-  const mpAmb = 29.92*Math.exp(-hAbs/8500);
+  const mpAmb = 29.92*Math.exp(-(hAbs+P.elevM)/8500);
   const rpmSel = 1800 + 900*prop;                         // regulador: 1800 (paso grueso) … 2700
   let mp = mpAmb*0.40 + (mpAmb - 1.3 - mpAmb*0.40)*t;     // gas: del ralentí a plena admisión
   mp -= 6.5*(o.ice||0) + (o.altAir ? 1.2 : 0);            // hielo de admisión / aire alterno
@@ -1740,11 +1837,11 @@ function engineAt(t, V, hAbs, prop, mix, o){
   const pwrMix = clamp((mix - 0.25)/0.45, 0, 1);          // empobrecer en exceso quita potencia
   const feedF = o.feedF==null ? 1 : o.feedF;
   const pf = clamp((mp/29.0)*(rpm/2700), 0, 1.06)*pwrMix*(o.magF==null?1:o.magF)*feedF;
-  const pfT = Math.max(0, pf - 0.20)*1.25;                // el ralentí no mueve el avión
+  const pfT = Math.max(0, pf - P.pfOff)/(1 - P.pfOff);                // el ralentí no mueve el avión
   const J = Math.max(V,10)/Math.max(0.5, (rpm/60)*P.propD);
   const eta = P.etaMax*(1 - Math.exp(-J/P.etaJ)) + 0.10*Math.exp(-J/0.35);   // 2º término: hélice a paso fino a baja velocidad
   const T = Math.min(P.Tstat*pfT, eta*P.Pmax*pfT/Math.max(V,10));
-  const ff = (1.3 + 14.5*pf)*(0.55 + 0.45*clamp(mix,0,1)); // galones US/h
+  const ff = (P.ffA + P.ffB*pf)*(0.55 + 0.45*clamp(mix,0,1)); // galones US/h
   return { mp, rpm, pf, T, ff, mpAmb };
 }
 
@@ -1824,7 +1921,7 @@ class Aircraft {
     }
 
     const altM = (o.altFt||2000)/FT;
-    const rho  = 1.225*Math.exp(-altM/8500);
+    const rho  = 1.225*Math.exp(-(altM+P.elevM)/8500);
     const V    = (o.ias/KT)/Math.sqrt(rho/1.225);
     const gam  = (o.gamma||0)*DEG;
     const tr = this.trimFor(V, rho, gam, c.flap);
@@ -1900,7 +1997,7 @@ class Aircraft {
     /* --- atmósfera y aire relativo --- */
     const gh = terrH(this.z,this.x); this.gh = gh;
     const hAbs = Math.max(0, this.y - P.yRest);
-    const rho = 1.225*Math.exp(-hAbs/8500);
+    const rho = 1.225*Math.exp(-(hAbs+P.elevM)/8500);
 
     /* --- viento variable: un cambio de viento cambia la velocidad respecto al aire --- */
     this.updateGust(dt, hAbs);
@@ -2027,7 +2124,7 @@ class Aircraft {
     const CL = P.CL0 + this.clAlpha(al) + P.CLe*c.elevator + P.CLf*fl;
     const gDrag = P.CDgear*gp + 0.012*Math.sin(Math.PI*gp);
     const propDrag = running ? 0.006*(1-c.throttle)*(0.5+0.5*c.prop)
-                   : (spinning ? 0.016 : 0.016*(0.45+0.55*c.prop));
+                   : (spinning ? 0.016 : P.CDwm*(0.45+0.55*c.prop));
     const CD = P.CD0 + P.k*ge*CL*CL + P.CDf*Math.pow(fl,1.3) + gDrag + stallAmt*0.10 + propDrag;
     const CY = P.CYb*be + P.CYr*c.rudder;
 
@@ -2139,7 +2236,7 @@ class Aircraft {
       const spd = belly ? 0 : clamp(Math.abs(ug)/8, 0, 1)*(1 - clamp(Math.abs(ug)/32, 0, 0.75));
       this.psi = wrapPi(this.psi + c.rudder*0.5*spd*dt);
       vg *= Math.exp(-4*dt);
-      const mu = belly ? 0.42 : 0.016 + c.brake*0.45;
+      const mu = belly ? 0.42 : P.muRoll + c.brake*P.muBrake;
       const dv = mu*g*dt*clamp(N/(m*g), 0, 1.3);
       if(Math.abs(ug) > dv) ug -= sign(ug)*dv; else ug = 0;
       this.u = ug - wbx;
@@ -2168,7 +2265,7 @@ class Aircraft {
 
   state(){
     const hAbs = Math.max(0, this.y - P.yRest);
-    const rho = 1.225*Math.exp(-hAbs/8500);
+    const rho = 1.225*Math.exp(-(hAbs+P.elevM)/8500);
     const V = this.airspeed();
     const gs = Math.hypot(this.vel.x, this.vel.z);
     const trk = Math.atan2(this.vel.z, this.vel.x);
@@ -2250,8 +2347,14 @@ const sun = new THREE.DirectionalLight(TERR_BIOME.sunColor, 1.0);
 sun.position.set(400, 700, 300); scene.add(sun);
 
 const glCanvas = $('glCanvas');
-const renderer = new THREE.WebGLRenderer({ canvas:glCanvas, antialias:true, powerPreference:'high-performance' });
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+const GFXLOW = (()=>{ let v = null;
+  try{ const q = new URLSearchParams(location.search).get('gfx');
+       if(q){ if(q==='low') localStorage.setItem('arrow_gfx','low'); else localStorage.removeItem('arrow_gfx'); }
+       v = localStorage.getItem('arrow_gfx'); }catch(e){}
+  return v === 'low'; })();
+function gfxDpr(){ return GFXLOW ? 1 : Math.min(2, window.devicePixelRatio||1); }
+const renderer = new THREE.WebGLRenderer({ canvas:glCanvas, antialias:!GFXLOW, powerPreference: GFXLOW ? 'low-power' : 'high-performance' });
+renderer.setPixelRatio(gfxDpr());
 
 /* --- suelo --- */
 const groundMat = new THREE.MeshLambertMaterial({ color:0x4d7a3d });
@@ -2844,17 +2947,59 @@ const cockpitNose = new THREE.Group();
 (function buildCockpitNose(){
   const M = (c,e,o)=>{ const m = new THREE.MeshLambertMaterial({ color:c, emissive:c, emissiveIntensity:(e==null?0.4:e) }); if(o!=null){ m.transparent=true; m.opacity=o; m.depthWrite=false; } return m; };
   const B = (w,h,d,mat,x,y,z,rx,ry,rz)=>{ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat); m.position.set(x,y,z); m.rotation.set(rx||0,ry||0,rz||0); cockpitNose.add(m); return m; };
-  const C = (rt,rb,h,mat,x,y,z,rx)=>{ const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16), mat); m.position.set(x,y,z); m.rotation.x = rx||0; cockpitNose.add(m); return m; };
-  /* Arrow: interior negro/gris oscuro, techo gris claro, montantes oscuros, brújula colgando arriba */
+  const C = (rt,rb,h,mat,x,y,z,rx,rz)=>{ const m = new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,16), mat); m.position.set(x,y,z); m.rotation.x = rx||0; m.rotation.z = rz||0; cockpitNose.add(m); return m; };
+  const T = (w,h,fn)=>{ const c = document.createElement('canvas'); c.width=w; c.height=h; const g = c.getContext('2d'); fn(g,w,h); const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t; };
+  const MT = (tex,e)=> new THREE.MeshLambertMaterial({ map:tex, emissive:0xffffff, emissiveMap:tex, emissiveIntensity:(e==null?0.5:e) });
+  const PL = (w,h,tex,x,y,z,rx,ry,rz,op)=>{ const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ map:tex, transparent:true, opacity:(op==null?1:op), depthWrite:false, side:THREE.DoubleSide })); m.position.set(x,y,z); m.rotation.set(rx||0,ry||0,rz||0); cockpitNose.add(m); return m; };
+  const GRAIN = (base, amp, seam, rx, ry)=>{ const t = T(128,128,(g,w,h)=>{ g.fillStyle=base; g.fillRect(0,0,w,h);
+    for(let i=0;i<2600;i++){ const v = Math.random()<.5?0:255; g.fillStyle = `rgba(${v},${v},${v},${Math.random()*amp})`; g.fillRect(Math.random()*w, Math.random()*h, 1.4, 1.4); }
+    if(seam){ g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(0,h/2-1,w,2); g.fillStyle='rgba(255,255,255,.10)'; g.fillRect(0,h/2+1,w,1); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx||1, ry||1); return t; };
+  const RIVETS = (base, rows, cols)=> T(256,64,(g,w,h)=>{ g.fillStyle=base; g.fillRect(0,0,w,h);
+    for(let i=0;i<1400;i++){ g.fillStyle=`rgba(255,255,255,${Math.random()*.05})`; g.fillRect(Math.random()*w,Math.random()*h,2,1); }
+    g.fillStyle='rgba(0,0,0,.45)'; for(let r=0;r<rows;r++) for(let k=0;k<cols;k++){ g.beginPath(); g.arc(8+k*(w-16)/(cols-1), 12+r*(h-24)/Math.max(1,rows-1), 2.2, 0, 6.283); g.fill(); }
+    g.fillStyle='rgba(255,255,255,.18)'; for(let r=0;r<rows;r++) for(let k=0;k<cols;k++){ g.beginPath(); g.arc(7.2+k*(w-16)/(cols-1), 11.2+r*(h-24)/Math.max(1,rows-1), 1.1, 0, 6.283); g.fill(); } });
+
+  /* ARROW — Piper PA-28R de los años 70: techo de vinilo claro con costuras, montante central con brújula, visera de vinilo negro
+     con rejilla de altavoz y desempañadores, viseras abatibles, rejillas de ventilación, marcos de puerta de vinilo oscuro */
+  const BEIGE = MT(GRAIN('#8a867d',.06,false,3,1),0.50), BEIGE2 = MT(GRAIN('#7f7b72',.06,true,12,1),0.50), DARK = MT(GRAIN('#2c2d30',.10,false,2,4),0.42), BLACK = MT(GRAIN('#141416',.08,false,14,2),0.30);
+  const CHROME = M(0xcfd3d6,0.75), RUB = M(0x08080a,0.2);
+  /* morro (capó) */
   C(0.30,0.24,1.5,M(0xe3e6ea,0.5),0,-0.82,-1.7,Math.PI/2);
-  B(2.3,0.15,0.5,M(0x121214,0.25),0,-0.46,-0.72,-0.18,0,0);        // visera negra
-  B(2.6,0.11,0.5,M(0xa9a9a4,0.5),0,0.45,-0.8,0,0,0);              // techo gris claro
-  B(0.06,1.5,0.05,M(0x2b2d31,0.35),-0.92,0.0,-0.8,0,0,-0.22);      // montantes oscuros
-  B(0.06,1.5,0.05,M(0x2b2d31,0.35), 0.92,0.0,-0.8,0,0, 0.22);
-  B(0.03,0.92,0.04,M(0x2b2d31,0.4),0,0.02,-0.8,0,0,0);            // travesaño central: parabrisas en dos mitades
-  B(0.10,1.3,0.1,M(0x17171a,0.3),-1.26,-0.1,-0.7,0,0,0);           // paneles laterales negros
-  B(0.10,1.3,0.1,M(0x17171a,0.3), 1.26,-0.1,-0.7,0,0,0);
-  C(0.02,0.02,0.015,M(0x0c0c0e,0.25),0,0.30,-0.72,Math.PI/2);         // brújula
+  /* techo (revestimiento) con costuras y borde frontal */
+  B(3.0,0.12,0.9,BEIGE2,0,0.45,-0.55,0,0,0);
+  B(3.0,0.035,0.06,M(0x3a3a3d,0.35),0,0.385,-0.97,0,0,0);          // moldura frontal oscura
+  B(2.5,0.02,0.02,RUB,0,0.36,-0.97,0,0,0);                         // junta del parabrisas (goma)
+  /* viseras abatibles (recogidas) y rejillas de ventilación del techo */
+  [-1,1].forEach(s=>{
+    B(0.60,0.018,0.30,BEIGE2,s*0.50,0.415,-0.74,0.06,0,s*0.03);
+    B(0.05,0.03,0.04,M(0x55595e,0.4),s*0.18,0.405,-0.74,0,0,0);              // clip de la visera
+    const v = C(0.032,0.032,0.03,CHROME,s*1.02,0.405,-0.62,0); B(0.034,0.034,0.012,RUB,s*1.02,0.405,-0.64,0,0,0);
+  });
+  /* montantes A, montante central y marcos de puerta (vinilo oscuro) */
+  B(0.07,1.5,0.06,DARK,-0.92,0.0,-0.8,0,0,-0.22);  B(0.07,1.5,0.06,DARK, 0.92,0.0,-0.8,0,0, 0.22);
+  B(0.012,0.92,0.05,RUB,-0.013,0.02,-0.80,0,0,0);  B(0.012,0.92,0.05,RUB,0.013,0.02,-0.80,0,0,0);   // gomas del montante central
+  B(0.032,0.92,0.04,M(0x2b2d31,0.45),0,0.02,-0.80,0,0,0);
+  [-1,1].forEach(s=>{
+    B(0.10,1.3,0.10,BLACK,s*1.26,-0.10,-0.70,0,0,0);                // costado de la puerta
+    B(0.08,0.07,1.05,DARK,s*1.28,0.40,-0.25,0,0,0);                // larguero superior de la ventanilla
+    B(0.11,0.13,1.05,BLACK,s*1.30,-0.30,-0.25,0,0,0);              // alféizar acolchado (reposabrazos)
+    B(0.04,0.80,1.05,DARK,s*1.35,-0.78,-0.30,0,0,0);               // panel de puerta
+    B(0.03,0.05,0.22,CHROME,s*1.31,-0.52,-0.05,0,0,0);             // maneta
+  });
+  /* visera del salpicadero (vinilo negro) con rejilla de altavoz y desempañadores en la superficie superior */
+  const GS = -0.18;
+  B(2.3,0.15,0.5,BLACK,0,-0.46,-0.72,GS,0,0);
+  const grille = T(96,48,(g,w,h)=>{ g.fillStyle='#0b0b0d'; g.fillRect(0,0,w,h); g.fillStyle='#34343a'; for(let y=5;y<h-3;y+=6) for(let x=5;x<w-3;x+=6){ g.beginPath(); g.arc(x+(y%12?3:0),y,1.6,0,6.283); g.fill(); } });
+  PL(0.26,0.13,grille,0,-0.386,-0.733,-Math.PI/2-GS,0,0);
+  const slot = T(128,16,(g,w,h)=>{ g.fillStyle='#050506'; g.fillRect(0,0,w,h); g.fillStyle='#202024'; for(let x=3;x<w;x+=8) g.fillRect(x,2,4,h-4); });
+  [-1,1].forEach(s=>PL(0.46,0.06,slot,s*0.62,-0.386,-0.70,-Math.PI/2-GS,0,0));
+  /* brújula magnética colgada del techo */
+  B(0.010,0.10,0.010,M(0x55595e,0.4),0,0.355,-0.74,0,0,0);
+  C(0.034,0.034,0.04,M(0x0c0c0e,0.3),0,0.275,-0.72,Math.PI/2);
+  const card = T(64,64,(g,w,h)=>{ g.fillStyle='#0a0a0a'; g.fillRect(0,0,w,h); g.strokeStyle='#e8e4d0'; g.fillStyle='#e8e4d0'; g.lineWidth=1.5; g.font='bold 11px Arial'; g.textAlign='center'; g.textBaseline='middle';
+    for(let k=0;k<36;k++){ const a=k*Math.PI/18; g.beginPath(); g.moveTo(32+Math.sin(a)*26,32-Math.cos(a)*26); g.lineTo(32+Math.sin(a)*(k%3?22:18),32-Math.cos(a)*(k%3?22:18)); g.stroke(); }
+    g.fillText('N',32,14); g.fillText('E',50,33); g.fillText('S',32,52); g.fillText('W',14,33); g.fillStyle='#ff9a2e'; g.fillRect(31,3,2,8); });
+  PL(0.06,0.06,card,0,0.275,-0.699,0,0,0);
   /* hélice vista desde la cabina (gira con las rpm) */
   const hub = new THREE.Group(); hub.position.set(0,-0.82,-2.48); cockpitNose.add(hub);
   const spin = new THREE.Mesh(new THREE.ConeGeometry(0.115,0.34,18), M(0xb92f26,0.55)); spin.rotation.x = -Math.PI/2; spin.position.z = -0.17; hub.add(spin);
@@ -2878,14 +3023,14 @@ function clearG(cv){
   return { ctx, S:cv.width, R:cv.width/2 };
 }
 function face(ctx,R,inner){
-  const g = ctx.createRadialGradient(-R*0.32,-R*0.34,R*0.08, 0,0,R);
-  g.addColorStop(0, inner||'#1c2836');
-  g.addColorStop(1, '#080d14');
-  ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2);
-  ctx.fillStyle = g; ctx.fill();
-  ctx.lineWidth = R*0.055; ctx.strokeStyle = '#46586f'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,R*0.955,0,Math.PI*2);
-  ctx.lineWidth = R*0.012; ctx.strokeStyle = '#0a1018'; ctx.stroke();
+  /* esfera mate con bisel cromado (aviación general analógica) */
+  const bz = ctx.createLinearGradient(-R,-R,R,R);
+  bz.addColorStop(0,'#f3f1ea'); bz.addColorStop(.35,'#8d8a82'); bz.addColorStop(.55,'#2b2a27'); bz.addColorStop(.8,'#a9a69d'); bz.addColorStop(1,'#e9e6dc');
+  ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fillStyle = bz; ctx.fill();
+  const g = ctx.createRadialGradient(-R*0.25,-R*0.3,R*0.05, 0,0,R*0.93);
+  g.addColorStop(0, inner||'#26231f'); g.addColorStop(1,'#070605');
+  ctx.beginPath(); ctx.arc(0,0,R*0.93,0,Math.PI*2); ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = R*0.02; ctx.strokeStyle = '#000'; ctx.stroke();
 }
 
 /* --- Velocímetro (kt) --- */
@@ -2904,14 +3049,14 @@ function gaugeASI(cv, kt){
   };
   arc(P.Vno,P.Vne,'#ffd54f', r*0.845, r*0.055);      // amarillo 146-183
   arc(P.Vs1,P.Vno,'#3ddc84', r*0.845, r*0.055);      // verde 60-146
-  arc(P.Vs0,P.Vfe,'#f2f5f8', r*0.765, r*0.045);      // blanco 55-103
+  arc(P.Vs0,P.Vfe,'#f2e8d0', r*0.765, r*0.045);      // blanco 55-103
   // línea roja
   ctx.beginPath();
   ctx.moveTo(Math.cos(ang(P.Vne))*r*0.78, Math.sin(ang(P.Vne))*r*0.78);
   ctx.lineTo(Math.cos(ang(P.Vne))*r*0.90, Math.sin(ang(P.Vne))*r*0.90);
   ctx.strokeStyle = '#ff4d4d'; ctx.lineWidth = r*0.028; ctx.stroke();
 
-  ctx.strokeStyle = '#cfe3f5'; ctx.fillStyle = '#dbe9f7';
+  ctx.strokeStyle = '#f2e8d0'; ctx.fillStyle = '#f2e8d0';
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let v=0; v<=VMAX; v+=10){
     const a = ang(v), c = Math.cos(a), s = Math.sin(a);
@@ -2922,7 +3067,7 @@ function gaugeASI(cv, kt){
     ctx.lineTo(c*(big? r*0.795 : r*0.85), s*(big? r*0.795 : r*0.85));
     ctx.stroke();
     if(big && v%40===0){
-      ctx.font = `bold ${r*0.155}px ui-monospace,monospace`;
+      ctx.font = `bold ${r*0.155}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
       ctx.fillText(String(v), c*r*0.64, s*r*0.64);
     }
   }
@@ -2933,7 +3078,7 @@ function gaugeASI(cv, kt){
   ctx.lineTo(-r*0.13,  r*0.035);
   ctx.lineTo(-r*0.13, -r*0.035);
   ctx.closePath();
-  ctx.fillStyle = '#f7fafd'; ctx.fill();
+  ctx.fillStyle = '#f2e8d0'; ctx.fill();
   ctx.strokeStyle='#9fb4d0'; ctx.lineWidth=r*0.012; ctx.stroke();
   ctx.restore();
   ctx.beginPath(); ctx.arc(0,0,r*0.085,0,Math.PI*2);
@@ -2963,13 +3108,13 @@ function gaugeATT(cv, pitchRad, rollRad){
   ctx.fillStyle = '#7a5230';
   ctx.fillRect(-r*2, 0, r*4, r*2.2);
   // línea de horizonte
-  ctx.strokeStyle='#ffffff'; ctx.lineWidth=r*0.022;
+  ctx.strokeStyle='#f2e8d0'; ctx.lineWidth=r*0.022;
   ctx.beginPath(); ctx.moveTo(-r*2,0); ctx.lineTo(r*2,0); ctx.stroke();
 
   // líneas de pitch
   ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.fillStyle='rgba(255,255,255,.9)';
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.font = `bold ${r*0.11}px ui-monospace,monospace`;
+  ctx.font = `bold ${r*0.11}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   for(let p=-60; p<=60; p+=10){
     if(p===0) continue;
     const y = -p*ppd;
@@ -3015,7 +3160,7 @@ function gaugeALT(cv, ft){
   const r = R*0.93;
   face(ctx, r);
 
-  ctx.strokeStyle='#cfe3f5'; ctx.fillStyle='#dbe9f7';
+  ctx.strokeStyle='#f2e8d0'; ctx.fillStyle='#f2e8d0';
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let i=0;i<50;i++){
     const a = (i/50)*Math.PI*2 - Math.PI/2;
@@ -3029,7 +3174,7 @@ function gaugeALT(cv, ft){
   }
   for(let i=0;i<10;i++){
     const a = (i/10)*Math.PI*2 - Math.PI/2;
-    ctx.font = `bold ${r*0.20}px ui-monospace,monospace`;
+    ctx.font = `bold ${r*0.20}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
     ctx.fillText(String(i), Math.cos(a)*r*0.58, Math.sin(a)*r*0.58);
   }
 
@@ -3039,7 +3184,7 @@ function gaugeALT(cv, ft){
   ctx.rotate((pos%1000)/1000*Math.PI*2 - Math.PI/2);
   ctx.beginPath();
   ctx.moveTo(r*0.72,0); ctx.lineTo(-r*0.10, r*0.018); ctx.lineTo(-r*0.10,-r*0.018);
-  ctx.closePath(); ctx.fillStyle='#f2f6fa'; ctx.fill(); ctx.restore();
+  ctx.closePath(); ctx.fillStyle='#f2e8d0'; ctx.fill(); ctx.restore();
 
   // aguja corta (millares)
   ctx.save();
@@ -3066,8 +3211,8 @@ function gaugeALT(cv, ft){
   ctx.fillRect(-r*0.30, r*0.52, r*0.60, r*0.20);
   ctx.strokeStyle='#4a5a72'; ctx.lineWidth=r*0.014;
   ctx.strokeRect(-r*0.30, r*0.52, r*0.60, r*0.20);
-  ctx.fillStyle='#8fd0f0';
-  ctx.font=`bold ${r*0.15}px ui-monospace,monospace`;
+  ctx.fillStyle='#d9b86a';
+  ctx.font=`bold ${r*0.15}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText('29.92', 0, r*0.625);
 
   ctx.restore();
@@ -3091,7 +3236,7 @@ function gaugeTC(cv, rollRate, slip){
   ctx.restore();
 
   // marcas L / R
-  ctx.fillStyle='#cfe3f5'; ctx.font=`bold ${r*0.16}px ui-monospace,monospace`;
+  ctx.fillStyle='#f2e8d0'; ctx.font=`bold ${r*0.16}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText('L', -r*0.66, -r*0.22);
   ctx.fillText('R',  r*0.66, -r*0.22);
@@ -3112,7 +3257,7 @@ function gaugeTC(cv, rollRate, slip){
   const by = tubeY - tubeH*0.30 + Math.abs(bx/tubeW)*tubeH*0.9;
   ctx.beginPath(); ctx.arc(bx, by, r*0.085, 0, Math.PI*2);
   const gr = ctx.createRadialGradient(bx-r*0.03, by-r*0.03, r*0.01, bx, by, r*0.09);
-  gr.addColorStop(0,'#ffffff'); gr.addColorStop(1,'#8f9fb4');
+  gr.addColorStop(0,'#f2e8d0'); gr.addColorStop(1,'#8f9fb4');
   ctx.fillStyle = gr; ctx.fill();
 
   ctx.restore();
@@ -3127,7 +3272,7 @@ function gaugeHDG(cv, psi){
 
   ctx.save();
   ctx.rotate(-psi);
-  ctx.strokeStyle='#cfe3f5'; ctx.fillStyle='#dbe9f7';
+  ctx.strokeStyle='#f2e8d0'; ctx.fillStyle='#f2e8d0';
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let d=0; d<360; d+=5){
     const a = (d-90)*DEG;
@@ -3141,10 +3286,10 @@ function gaugeHDG(cv, psi){
     ctx.stroke();
   }
   const lbl = ['N','3','6','E','12','15','S','21','24','W','30','33'];
-  ctx.font = `bold ${r*0.20}px ui-monospace,monospace`;
+  ctx.font = `bold ${r*0.20}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   for(let i=0;i<12;i++){
     const a = (i*30-90)*DEG;
-    ctx.fillStyle = (i%3===0) ? '#8fd0f0' : '#dbe9f7';
+    ctx.fillStyle = (i%3===0) ? '#d9b86a' : '#f2e8d0';
     ctx.fillText(lbl[i], Math.cos(a)*r*0.55, Math.sin(a)*r*0.55);
   }
   ctx.restore();
@@ -3174,20 +3319,20 @@ function gaugeRPM(cv, rpm){
   const ang = v => A0 + clamp(v/MAX,0,1)*(A1-A0);
   const arc = (v0,v1,col)=>{ ctx.beginPath(); ctx.arc(0,0,r*0.84,ang(v0)-Math.PI/2,ang(v1)-Math.PI/2); ctx.lineWidth=r*0.07; ctx.strokeStyle=col; ctx.stroke(); };
   arc(500,2000,'rgba(255,255,255,.35)'); arc(2000,2700,'#3ddc84'); arc(2700,3000,'#ff5c5c');
-  ctx.strokeStyle='#cfe3f5'; ctx.fillStyle='#dbe9f7'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.strokeStyle='#f2e8d0'; ctx.fillStyle='#f2e8d0'; ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let v=0; v<=MAX; v+=250){
     const big = v%500===0, a = ang(v)-Math.PI/2, c=Math.cos(a), sn=Math.sin(a);
     ctx.lineWidth = big ? r*0.024 : r*0.011;
     ctx.beginPath(); ctx.moveTo(c*r*0.76, sn*r*0.76); ctx.lineTo(c*r*(big?0.62:0.68), sn*r*(big?0.62:0.68)); ctx.stroke();
-    if(big){ ctx.font = `bold ${r*0.15}px ui-monospace,monospace`; ctx.fillText(String(v/100), c*r*0.48, sn*r*0.48); }
+    if(big){ ctx.font = `bold ${r*0.15}px "Helvetica Neue",Helvetica,Arial,sans-serif`; ctx.fillText(String(v/100), c*r*0.48, sn*r*0.48); }
   }
-  ctx.fillStyle='#8fd0f0'; ctx.font=`bold ${r*0.13}px ui-monospace,monospace`;
+  ctx.fillStyle='#d9b86a'; ctx.font=`bold ${r*0.13}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText('x100', 0, r*0.28);
-  ctx.fillStyle='#dbe9f7'; ctx.font=`bold ${r*0.17}px ui-monospace,monospace`;
+  ctx.fillStyle='#f2e8d0'; ctx.font=`bold ${r*0.17}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText(String(Math.round(rpm)), 0, r*0.58);
   ctx.save(); ctx.rotate(ang(rpm));
   ctx.beginPath(); ctx.moveTo(-r*0.05,r*0.12); ctx.lineTo(0,-r*0.80); ctx.lineTo(r*0.05,r*0.12); ctx.closePath();
-  ctx.fillStyle='#f5f7fa'; ctx.fill(); ctx.restore();
+  ctx.fillStyle='#f4eedd'; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.arc(0,0,r*0.07,0,Math.PI*2); ctx.fillStyle='#46586f'; ctx.fill();
   ctx.restore();
 }
@@ -3199,20 +3344,20 @@ function gaugeMP(cv, mp){
   const ang = v => A0 + clamp(v/MAX,0,1)*(A1-A0);
   const arc = (v0,v1,col)=>{ ctx.beginPath(); ctx.arc(0,0,r*0.84,ang(v0)-Math.PI/2,ang(v1)-Math.PI/2); ctx.lineWidth=r*0.07; ctx.strokeStyle=col; ctx.stroke(); };
   arc(10,15,'rgba(255,255,255,.30)'); arc(15,25,'#3ddc84'); arc(25,30,'#ffd54f'); arc(30,35,'#ff5c5c');
-  ctx.strokeStyle='#cfe3f5'; ctx.fillStyle='#dbe9f7'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.strokeStyle='#f2e8d0'; ctx.fillStyle='#f2e8d0'; ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let v=0; v<=MAX; v+=5){
     const big = v%10===0, a = ang(v)-Math.PI/2, c=Math.cos(a), sn=Math.sin(a);
     ctx.lineWidth = big ? r*0.024 : r*0.011;
     ctx.beginPath(); ctx.moveTo(c*r*0.76, sn*r*0.76); ctx.lineTo(c*r*(big?0.62:0.68), sn*r*(big?0.62:0.68)); ctx.stroke();
-    if(big){ ctx.font = `bold ${r*0.15}px ui-monospace,monospace`; ctx.fillText(String(v), c*r*0.48, sn*r*0.48); }
+    if(big){ ctx.font = `bold ${r*0.15}px "Helvetica Neue",Helvetica,Arial,sans-serif`; ctx.fillText(String(v), c*r*0.48, sn*r*0.48); }
   }
-  ctx.fillStyle='#8fd0f0'; ctx.font=`bold ${r*0.12}px ui-monospace,monospace`;
+  ctx.fillStyle='#d9b86a'; ctx.font=`bold ${r*0.12}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText('MP', 0, r*0.26);
-  ctx.fillStyle='#dbe9f7'; ctx.font=`bold ${r*0.17}px ui-monospace,monospace`;
+  ctx.fillStyle='#f2e8d0'; ctx.font=`bold ${r*0.17}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText(mp.toFixed(1), 0, r*0.58);
   ctx.save(); ctx.rotate(ang(mp));
   ctx.beginPath(); ctx.moveTo(-r*0.05,r*0.12); ctx.lineTo(0,-r*0.80); ctx.lineTo(r*0.05,r*0.12); ctx.closePath();
-  ctx.fillStyle='#f5f7fa'; ctx.fill(); ctx.restore();
+  ctx.fillStyle='#f4eedd'; ctx.fill(); ctx.restore();
   ctx.beginPath(); ctx.arc(0,0,r*0.07,0,Math.PI*2); ctx.fillStyle='#46586f'; ctx.fill();
   ctx.restore();
 }
@@ -3225,7 +3370,7 @@ function gaugeVSI(cv, fpm){
   const MAX = 2000;
   const ang = v => clamp(v/MAX,-1,1)*Math.PI*0.72;
 
-  ctx.strokeStyle='#cfe3f5'; ctx.fillStyle='#dbe9f7';
+  ctx.strokeStyle='#f2e8d0'; ctx.fillStyle='#f2e8d0';
   ctx.textAlign='center'; ctx.textBaseline='middle';
   for(let v=-MAX; v<=MAX; v+=100){
     const big = v%500===0;
@@ -3237,12 +3382,12 @@ function gaugeVSI(cv, fpm){
     ctx.lineTo(c*(big? r*0.75 : r*0.82), s*(big? r*0.75 : r*0.82));
     ctx.stroke();
     if(big && v!==0){
-      ctx.font = `bold ${r*0.15}px ui-monospace,monospace`;
-      ctx.fillStyle='#dbe9f7';
+      ctx.font = `bold ${r*0.15}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
+      ctx.fillStyle='#f2e8d0';
       ctx.fillText(String(Math.abs(v)/1000), c*r*0.60, s*r*0.60);
     }
   }
-  ctx.fillStyle='#8fd0f0'; ctx.font=`bold ${r*0.14}px ui-monospace,monospace`;
+  ctx.fillStyle='#d9b86a'; ctx.font=`bold ${r*0.14}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
   ctx.fillText('UP', 0, -r*0.72);
   ctx.fillText('DN', 0,  r*0.72);
 
@@ -3250,7 +3395,7 @@ function gaugeVSI(cv, fpm){
   ctx.save(); ctx.rotate(ang(fpm));
   ctx.beginPath();
   ctx.moveTo(r*0.72,0); ctx.lineTo(-r*0.11, r*0.030); ctx.lineTo(-r*0.11,-r*0.030);
-  ctx.closePath(); ctx.fillStyle='#f2f6fa'; ctx.fill();
+  ctx.closePath(); ctx.fillStyle='#f2e8d0'; ctx.fill();
   ctx.restore();
   ctx.beginPath(); ctx.arc(0,0,r*0.075,0,Math.PI*2);
   ctx.fillStyle='#2c3a4c'; ctx.fill();
@@ -3276,7 +3421,7 @@ function drawHUD(st){
 
   /* arco de banco */
   ctx.save(); ctx.translate(cx,cy);
-  ctx.strokeStyle='rgba(150,210,250,.50)';
+  ctx.strokeStyle='rgba(244,233,211,.50)';
   for(const a of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){
     const rad = (a-90)*DEG;
     const len = (a%30===0)? 15*sc : (a%10===0? 10*sc : 6*sc);
@@ -3290,7 +3435,7 @@ function drawHUD(st){
 
   /* puntero de banco (fijo al avión) */
   ctx.save(); ctx.translate(cx,cy); ctx.rotate(st.phi);
-  ctx.fillStyle='#f0b429';
+  ctx.fillStyle='#e9a23b';
   ctx.beginPath();
   ctx.moveTo(0, -R-5*sc);
   ctx.lineTo(-6*sc, -R+9*sc);
@@ -3304,8 +3449,8 @@ function drawHUD(st){
   ctx.rotate(-st.phi);
   ctx.translate(0, st.theta*RAD*pxDeg);
 
-  ctx.strokeStyle='rgba(200,235,255,.78)';
-  ctx.fillStyle  ='rgba(200,235,255,.88)';
+  ctx.strokeStyle='rgba(244,233,211,.78)';
+  ctx.fillStyle  ='rgba(244,233,211,.88)';
   ctx.lineWidth = 1.7*sc;
   ctx.font = `bold ${11*sc}px ui-monospace,monospace`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -3340,7 +3485,7 @@ function drawHUD(st){
   /* vector de trayectoria (a dónde va realmente el avión) */
   if(st.gsKt > 20){
     const fx = clamp(st.drift*RAD, -25, 25)*pxDeg, fy = -clamp(st.gamma*RAD, -40, 40)*pxDeg;
-    ctx.strokeStyle = '#7cfc9a'; ctx.lineWidth = 2*sc; ctx.setLineDash([]);
+    ctx.strokeStyle = '#c9e08a'; ctx.lineWidth = 2*sc; ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(fx, fy, 7*sc, 0, Math.PI*2);
     ctx.moveTo(fx-7*sc, fy);  ctx.lineTo(fx-17*sc, fy);
     ctx.moveTo(fx+7*sc, fy);  ctx.lineTo(fx+17*sc, fy);
@@ -3351,20 +3496,20 @@ function drawHUD(st){
 
   /* símbolo fijo de aeronave */
   ctx.save(); ctx.translate(cx,cy);
-  ctx.strokeStyle='#f0b429'; ctx.lineWidth=3*sc; ctx.lineCap='round';
+  ctx.strokeStyle='#e9a23b'; ctx.lineWidth=3*sc; ctx.lineCap='round';
   ctx.beginPath();
   ctx.moveTo(-52*sc,0); ctx.lineTo(-18*sc,0);
   ctx.moveTo( 18*sc,0); ctx.lineTo( 52*sc,0);
   ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,3.4*sc,0,Math.PI*2); ctx.fillStyle='#f0b429'; ctx.fill();
+  ctx.beginPath(); ctx.arc(0,0,3.4*sc,0,Math.PI*2); ctx.fillStyle='#e9a23b'; ctx.fill();
   ctx.restore();
 
   /* estado de configuración: tren · flaps · MP · rpm */
   ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font = `bold ${11*sc}px ui-monospace,monospace`;
   const gp = st.gearPos, gtxt = gp >= 0.999 ? 'TREN ▼' : (gp <= 0.001 ? 'TREN ▲' : 'TREN ···');
-  ctx.fillStyle = st.gearWarn ? '#ff5c5c' : (gp >= 0.999 ? '#3ddc84' : (gp <= 0.001 ? '#9fb4d0' : '#ffd54f'));
+  ctx.fillStyle = st.gearWarn ? '#ff5c5c' : (gp >= 0.999 ? '#3ddc84' : (gp <= 0.001 ? '#c4b394' : '#ffd54f'));
   ctx.fillText(gtxt, cx - 112*sc, h*0.09);
-  ctx.fillStyle = '#9fb4d0';
+  ctx.fillStyle = '#c4b394';
   ctx.fillText('FLAPS ' + flapDeg(st.flap) + '°   ' + st.mp.toFixed(0) + '" · ' + (Math.round(st.rpm/10)*10) + ' rpm', cx + 44*sc, h*0.09);
   ctx.restore();
 }
@@ -3703,34 +3848,313 @@ function keysToFeel(dt){
 /* ==========================================================================
    MANDO (GAMEPAD)
    ========================================================================== */
-function applyGamepad(){
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-  let gp = null;
-  for(let i=0;i<pads.length;i++){
-    if(pads[i] && pads[i].axes && pads[i].axes.length >= 2){ gp = pads[i]; break; }
+/* ==========================================================================
+   JOYSTICK / MANDO (Gamepad API) — asignación de ejes y botones configurable
+   ========================================================================== */
+const JOY = (function(){
+  const KEY='joy_cfg_v1';
+  const AX=[['aileron','Alabeo (izq/der)'],['elevator','Cabeceo (profundidad)'],['rudder','Timón (pedales/torsión)'],['throttle','Gases (palanca)']];
+  const BT=[['brake','Frenos (mantener)'],['gear','Tren (alternar)'],['flapUp','Flaps +'],['flapDn','Flaps −'],['trimUp','Trim ▲'],['trimDn','Trim ▼']];
+  // perfil por defecto: X, Y, torsión, palanca (T.16000M + TWCS y similares); ajustable en pantalla
+  const DEF={ax:{aileron:{i:0,inv:0},elevator:{i:1,inv:0},rudder:{i:2,inv:0},throttle:{i:3,inv:0}},bt:{brake:0,gear:1,flapUp:3,flapDn:2,trimUp:-1,trimDn:-1},dz:0.05};
+  let cfg; try{ cfg=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ cfg=null; }
+  if(!cfg||!cfg.ax) cfg=JSON.parse(JSON.stringify(DEF));
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cfg)); }catch(e){} }
+  const st={act:0, thr:null, was:{}, bprev:{}, held:{}};
+  function pad(){ const p=navigator.getGamepads?navigator.getGamepads():[]; for(let i=0;i<p.length;i++) if(p[i]&&p[i].axes&&p[i].axes.length>=2) return p[i]; return null; }
+  function dz(v,d){ const a=Math.abs(v); return a<d?0:Math.sign(v)*(a-d)/(1-d); }
+  function val(gp,k){ const m=cfg.ax[k]; if(!m||m.i<0||m.i>=gp.axes.length) return null; let v=gp.axes[m.i]; return m.inv?-v:v; }
+  function setThr(v){ try{ if(typeof thrAll==='function') thrAll(v); else if(typeof leverThrottle!=='undefined'&&leverThrottle) leverThrottle.set(v); else feel.cmd.throttle=v; }catch(e){} }
+  function flap(d){ try{ const v=Math.round(leverFlap.get()*3)/3+d/3; leverFlap.set(Math.max(0,Math.min(1,v))); }catch(e){} }
+  function edge(gp,k,fn){ const b=cfg.bt[k]; if(b<0||!gp.buttons[b]) return; const p=gp.buttons[b].pressed; if(p&&!st.bprev[k]) fn(); st.bprev[k]=p; }
+  function apply(dt){
+    const gp=pad(); if(!gp) return false;
+    const now=performance.now(), d=cfg.dz||0.05; let moved=false;
+    const upd=(k,fn)=>{ const raw=val(gp,k); if(raw===null) return; const v=dz(raw,d); if(v!==0){ fn(v); st.was[k]=1; moved=true; } else if(st.was[k]){ fn(0); st.was[k]=0; } };
+    upd('aileron',v=>feel.cmd.aileron=v);
+    upd('elevator',v=>feel.cmd.elevator=-v);
+    upd('rudder',v=>feel.cmd.rudder=v);
+    const t=val(gp,'throttle');
+    if(t!==null){ const v=Math.max(0,Math.min(1,(t+1)/2)); if(st.thr===null) st.thr=v; else if(Math.abs(v-st.thr)>0.015){ st.thr=v; setThr(v); moved=true; } }
+    const b=cfg.bt.brake; if(b>=0&&gp.buttons[b]&&gp.buttons[b].value>0.3){ ac.controls.brake=Math.max(ac.controls.brake,gp.buttons[b].value); moved=true; }
+    edge(gp,'gear',()=>{ if(typeof toggleGear==='function') toggleGear(); });
+    edge(gp,'flapUp',()=>flap(1)); edge(gp,'flapDn',()=>flap(-1));
+    if(typeof feel!=='undefined'&&feel.trim){
+      if(cfg.bt.trimUp>=0&&gp.buttons[cfg.bt.trimUp]&&gp.buttons[cfg.bt.trimUp].pressed) feel.trim.elevator=Math.min(0.5,feel.trim.elevator+0.35*(dt||0.016));
+      if(cfg.bt.trimDn>=0&&gp.buttons[cfg.bt.trimDn]&&gp.buttons[cfg.bt.trimDn].pressed) feel.trim.elevator=Math.max(-0.5,feel.trim.elevator-0.35*(dt||0.016));
+    }
+    if(moved) st.act=now;
+    return (now-st.act)<1500;     // mientras se usa, el teclado no pisa el joystick
   }
-  if(!gp) return false;
-  const ax = gp.axes, bt = gp.buttons || [];
-  if(Math.abs(ax[0])>0.02) feel.cmd.aileron  = ax[0];
-  if(Math.abs(ax[1])>0.02) feel.cmd.elevator = -ax[1];
-  if(ax.length > 3) feel.cmd.throttle = clamp((ax[3]+1)/2, 0, 1);
-  if(ax.length > 2 && Math.abs(ax[2])>0.02) feel.cmd.rudder = ax[2];
-  if(bt[6]) ac.controls.brake = Math.max(ac.controls.brake, bt[6].value||0);
-  if(bt[7]) ac.controls.brake = Math.max(ac.controls.brake, bt[7].value||0);
-  return true;
-}
+  /* ---------- pantalla de asignación ---------- */
+  let box=null, tmr=null, learn=null;
+  function css(){ if(document.getElementById('joyCss')) return; const s=document.createElement('style'); s.id='joyCss'; s.textContent=
+   '#joyBox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;font:13px system-ui,sans-serif}'+
+   '#joyBox .c{background:#0c1522;color:#dbe8f5;border:1px solid #35506e;border-radius:12px;width:min(560px,94vw);max-height:92vh;overflow:auto;padding:14px}'+
+   '#joyBox h3{margin:0 0 4px;font-size:16px}#joyBox .s{opacity:.7;margin-bottom:10px;line-height:1.35}'+
+   '#joyBox .r{display:grid;grid-template-columns:1fr 82px 44px 1fr 66px;gap:6px;align-items:center;margin:5px 0}'+
+   '#joyBox .rb{display:grid;grid-template-columns:1fr 82px 66px;gap:6px;align-items:center;margin:5px 0}'+
+   '#joyBox select,#joyBox button{background:#15243a;color:#dbe8f5;border:1px solid #35506e;border-radius:6px;padding:6px;font:inherit}'+
+   '#joyBox .bar{height:10px;background:#15243a;border-radius:5px;position:relative;overflow:hidden}#joyBox .bar i{position:absolute;top:0;bottom:0;width:4px;background:#4fc3f7;left:50%}'+
+   '#joyBox .h{margin:12px 0 2px;opacity:.6;font-size:11px;letter-spacing:.1em}#joyBox .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}'; document.head.appendChild(s); }
+  function axOpts(n,sel){ let o='<option value="-1">— ninguno —</option>'; for(let i=0;i<n;i++) o+='<option value="'+i+'"'+(i===sel?' selected':'')+'>Eje '+i+'</option>'; return o; }
+  function btOpts(n,sel){ let o='<option value="-1">— ninguno —</option>'; for(let i=0;i<n;i++) o+='<option value="'+i+'"'+(i===sel?' selected':'')+'>Botón '+i+'</option>'; return o; }
+  function render(){
+    const gp=pad(); const na=gp?gp.axes.length:8, nb=gp?gp.buttons.length:16;
+    let h='<div class="c"><h3>Joystick / mando</h3><div class="s">'+(gp?('Detectado: <b>'+gp.id.replace(/</g,'')+'</b> · '+na+' ejes · '+nb+' botones'):'No se detecta ningún mando. Conéctalo y mueve un eje o pulsa un botón (el navegador no lo ve hasta entonces).')+'<br>Pulsa «Detectar» y mueve el eje o pulsa el botón que quieras asignar.</div>';
+    h+='<div class="h">EJES</div>';
+    AX.forEach(([k,n])=>{ const m=cfg.ax[k]; h+='<div class="r"><span>'+n+'</span><select data-ax="'+k+'">'+axOpts(na,m.i)+'</select><label><input type="checkbox" data-inv="'+k+'"'+(m.inv?' checked':'')+'> inv</label><div class="bar"><i id="jb_'+k+'"></i></div><button data-det="ax:'+k+'">Detectar</button></div>'; });
+    h+='<div class="h">BOTONES</div>';
+    BT.forEach(([k,n])=>{ h+='<div class="rb"><span>'+n+'</span><select data-bt="'+k+'">'+btOpts(nb,cfg.bt[k])+'</select><button data-det="bt:'+k+'">Detectar</button></div>'; });
+    h+='<div class="f"><button id="joyRst">Valores por defecto</button><button id="joyOk">Cerrar</button></div></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('[data-ax]').forEach(e=>e.onchange=()=>{ cfg.ax[e.dataset.ax].i=+e.value; st.thr=null; save(); });
+    box.querySelectorAll('[data-inv]').forEach(e=>e.onchange=()=>{ cfg.ax[e.dataset.inv].inv=e.checked?1:0; save(); });
+    box.querySelectorAll('[data-bt]').forEach(e=>e.onchange=()=>{ cfg.bt[e.dataset.bt]=+e.value; save(); });
+    box.querySelectorAll('[data-det]').forEach(e=>e.onclick=()=>{ const g=pad(); if(!g){ return; } const [t,k]=e.dataset.det.split(':'); learn={t,k,a0:g.axes.slice(),btn:e}; e.textContent='…mueve/pulsa'; });
+    box.querySelector('#joyOk').onclick=close;
+    box.querySelector('#joyRst').onclick=()=>{ cfg=JSON.parse(JSON.stringify(DEF)); st.thr=null; save(); render(); };
+  }
+  function tick(){
+    const gp=pad(); if(!gp||!box) return;
+    AX.forEach(([k])=>{ const v=val(gp,k); const el=document.getElementById('jb_'+k); if(el&&v!==null) el.style.left=(50+Math.max(-1,Math.min(1,v))*48)+'%'; });
+    if(learn){
+      if(learn.t==='ax'){ let best=-1,bd=0.5; gp.axes.forEach((v,i)=>{ const d=Math.abs(v-learn.a0[i]); if(d>bd){bd=d;best=i;} }); if(best>=0){ cfg.ax[learn.k].i=best; st.thr=null; save(); learn=null; render(); } }
+      else { const i=gp.buttons.findIndex(b=>b.pressed); if(i>=0){ cfg.bt[learn.k]=i; save(); learn=null; render(); } }
+    }
+  }
+  function open(){ css(); if(box) return; box=document.createElement('div'); box.id='joyBox'; document.body.appendChild(box); box.addEventListener('pointerdown',e=>{ if(e.target===box) close(); }); render(); tmr=setInterval(tick,50); }
+  function close(){ clearInterval(tmr); if(box){ box.remove(); box=null; } learn=null; }
+  function init(){ const b=document.getElementById('btnSet'); if(!b||document.getElementById('btnJoy')) return; const n=document.createElement('button'); n.id='btnJoy'; n.textContent='Joystick'; n.onclick=open; b.parentNode.insertBefore(n,b.nextSibling);
+    window.addEventListener('gamepadconnected',()=>{ if(box) render(); }); }
+  return {apply,open,close,init};
+})();
+function applyGamepad(){ return JOY.apply(); }
+JOY.init();
 
 /* ==========================================================================
    ACTUACIÓN DE SUPERFICIES
    ========================================================================== */
+/* ==========================================================================
+   AYUDAS DE PILOTAJE (Arrow v8) — capa sobre los mandos; la física no cambia.
+   · coordinación: pedal automático (anula el derrape; compensa la guiñada adversa)
+   · alas niveladas: al soltar el mando vuelve a 0° de alabeo (y limita el alabeo)
+   · compensador automático: al soltar el mando mantiene el cabeceo
+   · velocidad: recorta el recorrido de los mandos por encima de 90 kt
+   Todas se apagan en el suelo (la rotación depende del mando) y en las lecciones.
+   ========================================================================== */
+const SPHI=1, SP=1, SV=-1, SR=1, SQ=1;
+const KT_ASSIST = 1.94384;
+const ASSIST = (function(){
+  const K = { Sphi:SPHI, Sp:SP, Sv:SV, Sr:SR, Sq:SQ };
+  let tgt = null, idle = 0, bankLim = 40*DEG;
+  const G = { kb:1.2, kr:0, kl:2.2, kd:0.9, kt:0.003, kq:3 };
+  function on(){ return !(typeof Lsn!=='undefined' && Lsn.idx>=0); }
+  function step(dt){
+    const out = { g:1, ail:0, rud:0, lim:1 };
+    const d = Settings.d; if(!d || !on()){ tgt = null; return out; }
+    const st = (typeof lastState!=='undefined' && lastState) ? lastState : null;
+    const air = st && !st.onGround && !ac.crashed;
+    const cas = st ? st.iasKt : 0;
+    if(d.aSpd && cas > 90) out.g = Math.max(0.6, 90/cas);
+    if(!air){ tgt = null; idle = 0; return out; }
+    const f = feel;
+    const touchAil = yokeActive || Gyro.on || Math.abs(f.cmd.aileron) > 0.04;
+    const touchEle = yokeActive || Gyro.on || Math.abs(f.cmd.elevator) > 0.04;
+    const touchRud = pedalActive || Math.abs(f.cmd.rudder) > 0.05;
+    const V = Math.max(25, cas/KT_ASSIST);
+    if(d.aLevel){
+      const phi = ac.phi*K.Sphi;
+      if(!touchAil && Math.abs(phi) < 70*DEG){
+        out.ail = clamp(( -G.kl*phi - G.kd*ac.p*K.Sp ) * 1, -0.7, 0.7);
+      } else if(touchAil && Math.abs(phi) > bankLim && Math.sign(f.cmd.aileron) === Math.sign(phi)){
+        out.lim = 1 - clamp((Math.abs(phi)-bankLim)/(15*DEG), 0, 1);
+      }
+    }
+    if(d.aCoord && !touchRud){
+      const beta = (ac.v*K.Sv) / V;
+      out.rud = clamp(( -G.kb*beta - G.kr*ac.r*K.Sr ) * 1, -0.6, 0.6);
+    }
+    if(d.aTrim){
+      if(touchEle){ tgt = null; idle = 0; }
+      else {
+        idle += dt;
+        if(tgt === null && idle > 0.8 && Math.abs(ac.q) < 0.04) tgt = clamp(cas, 70, 140);
+        if(tgt !== null){
+          const e = (cas - tgt) * G.kt - ac.q*K.Sq * G.kq;
+          f.trim.elevator = clamp(f.trim.elevator + e*dt, -0.5, 0.5);
+        }
+      }
+    } else { tgt = null; }
+    return out;
+  }
+  const BTN = { aCoord:'asCoord', aLevel:'asLevel', aTrim:'asTrim', aSpd:'asSpd' };
+  let lastOn = null;
+  function ui(){
+    const o = on(); const d = Settings.d;
+    for(const k in BTN){ const b = $(BTN[k]); if(!b) continue; b.classList.toggle('on', !!d[k] && o); b.classList.toggle('dis', !o); }
+    if(o !== lastOn){ lastOn = o; const n = $('asNote'); if(n) n.textContent = o ? '' : 'Ayudas apagadas en lección'; }
+  }
+  function toggle(k){ Settings.d[k] = !Settings.d[k]; Settings.save(); ui(); }
+  [['asCoord','aCoord'],['asLevel','aLevel'],['asTrim','aTrim'],['asSpd','aSpd']].forEach(([id,k])=>{ const b=$(id); if(b) b.addEventListener('click', ()=>ASSIST.toggle(k)); });
+  return { step, ui, toggle, on, G };
+})();
+
+/* ==========================================================================
+   MEJORAS TÁCTILES (v10): ayuda visual de aproximación, pausa automática, vibración,
+   modo una mano con panel de lo esencial, gráficos bajos y zona muerta del giroscopio.
+   La física no cambia.
+   ========================================================================== */
+const TOUCH = (function(){
+  const GFXKEY = 'arrow_gfx';
+  let inited = false, tNext = 0, lastVib = 0, prevGround = null, prevVs = 0, la = null, ess = null;
+  function css(){
+    const s = document.createElement('style'); s.textContent = `
+#landAid{position:absolute; right:8px; top:240px; width:136px; z-index:9; pointer-events:none; padding:5px 6px 6px;
+  background:rgba(6,10,16,.78); border:1px solid var(--accent); border-radius:8px; font-family:var(--mono,monospace); color:var(--ink); display:none}
+#landAid.show{display:block}
+#landAid .laT{font:700 8px var(--mono,monospace); letter-spacing:1.2px; color:var(--accent); text-transform:uppercase}
+#landAid .laSpd{display:flex; align-items:baseline; gap:4px; margin-top:2px}
+#landAid .laSpd small{font:700 8px var(--mono,monospace); color:var(--ink2); letter-spacing:1px}
+#landAid .laSpd b{font:800 34px/1 var(--mono,monospace); color:var(--accent)}
+#landAid .laNow{font:700 10px var(--mono,monospace); margin:1px 0 3px}
+#landAid canvas{width:100%; display:block; border-radius:5px; background:#04070b}
+#landAid .laTx{font:700 9.5px/1.35 var(--mono,monospace); margin-top:3px; color:var(--ink)}
+#landAid .ok{color:var(--ok,#3fd17f)} #landAid .mid{color:var(--warn,#ffb41f)} #landAid .bad{color:var(--bad,#ff5a4a)}
+#pauseTag{pointer-events:auto !important; cursor:pointer}
+#essPanel{display:none; flex:0 0 31%; flex-direction:column; gap:3px; min-width:0; padding:5px 6px;
+  background:var(--panel2); border:1px solid var(--bd); border-radius:9px}
+#essPanel div{flex:1; display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-family:var(--mono,monospace);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+#essPanel div:last-child{border-bottom:0}
+#essPanel span{font:700 8px var(--mono,monospace); color:var(--ink2); letter-spacing:1px}
+#essPanel b{font:800 22px/1 var(--mono,monospace); color:var(--accent)}
+body.one #gaugePanel{display:none}
+body.one #essPanel{display:flex}
+body.one #ctrlFlight{flex:1 1 0; min-width:0}
+body.one #ctrlEngine{flex:0 0 33%; min-width:0}
+body.one #ctrlEngine .levers{display:none}
+body.one #pedalArea{display:none}
+body.one #ctrlOverlay .detRow{flex-wrap:wrap}
+body.one #ctrlOverlay .detRow button{flex:1 1 44%; min-height:46px; font-size:11px !important; letter-spacing:.2px !important}
+body.one #ctrlOverlay .yokeArea{height:96px}
+body.oneL #ctrlOverlay{flex-direction:row-reverse}
+body.one #landAid{top:70px; right:auto; left:8px}
+body.one #stage{margin-bottom:-72px}
+body.one #ctrlOverlay{position:relative; z-index:6}
+`; document.head.appendChild(s);
+  }
+  function dom(){
+    const pt = $('pauseTag');
+    if(pt && !$('landAid')){
+      const d = document.createElement('div'); d.id = 'landAid';
+      d.innerHTML = '<div class="laT">Aproximación · pista 36</div>'+
+        '<div class="laSpd"><b id="laTgt">--</b><small>KT<br>OBJETIVO</small></div><div class="laNow" id="laNow"></div>'+
+        '<canvas id="laCv" width="260" height="150"></canvas>'+
+        '<div class="laTx" id="laLoc"></div><div class="laTx" id="laGs"></div><div class="laTx" id="laDist" style="color:var(--ink2)"></div>';
+      pt.parentNode.appendChild(d);
+    }
+    la = { box:$('landAid'), tgt:$('laTgt'), now:$('laNow'), cv:$('laCv'), loc:$('laLoc'), gs:$('laGs'), dist:$('laDist') };
+    const co = $('ctrlOverlay');
+    if(co && !$('essPanel')){
+      const e = document.createElement('div'); e.id = 'essPanel';
+      e.innerHTML = '<div><span>VEL kt</span><b id="esIas">--</b></div><div><span>ALT ft</span><b id="esAlt">--</b></div>'+
+                    '<div><span>V/S fpm</span><b id="esVs">--</b></div><div><span>RUMBO °</span><b id="esHdg">--</b></div>'+
+                    '<div><span>GAS</span><b id="esThr" style="font-size:16px">--</b></div>';
+      co.insertBefore(e, co.firstChild);
+    }
+    ess = { ias:$('esIas'), alt:$('esAlt'), vs:$('esVs'), hdg:$('esHdg'), thr:$('esThr') };
+  }
+  function drawCross(locN, gsN, col){
+    const cv = la.cv, g = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W/2, cy = H/2;
+    g.clearRect(0,0,W,H);
+    g.strokeStyle = 'rgba(160,190,210,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(10,cy); g.lineTo(W-10,cy); g.moveTo(cx,8); g.lineTo(cx,H-8); g.stroke();
+    g.fillStyle = 'rgba(160,190,210,.55)';
+    for(const k of [-1,-.5,.5,1]){ g.fillRect(cx+k*(W/2-18)-1.5, cy-7, 3, 14); g.fillRect(cx-7, cy+k*(H/2-14)-1.5, 14, 3); }
+    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; g.strokeRect(cx-9, cy-9, 18, 18);
+    const px = cx + locN*(W/2-18), py = cy + gsN*(H/2-14);
+    g.fillStyle = col; g.beginPath(); g.arc(px, py, 11, 0, 6.2832); g.fill();
+    g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke();
+  }
+  function landUpdate(st){
+    const ok = Settings.d.aLand && ASSIST.on() && !st.onGround && st.altFt < 2600;
+    const dx = AIM_X - st.x, hd = dHdg(hdgOf(st), 0);
+    const show = ok && dx > 120 && dx < 9500 && Math.abs(st.z) < 2800 && Math.abs(hd) < 85;
+    la.box.classList.toggle('show', !!show);
+    if(!show) return;
+    const vapp = P.Vapp, dv = st.iasKt - vapp;
+    la.tgt.textContent = String(Math.round(vapp));
+    const cs = Math.abs(dv) <= 5 ? 'ok' : Math.abs(dv) <= 12 ? 'mid' : 'bad';
+    la.now.className = 'laNow ' + cs;
+    la.now.textContent = 'ahora ' + Math.round(st.iasKt) + (Math.abs(dv) <= 5 ? ' · OK' : dv > 0 ? ' · REDUCE ▼' : ' · AÑADE ▲');
+    const ang = Math.atan2(st.z, dx)*RAD;                       // desvío lateral en grados (+ = al este de la pista)
+    const gsA = glideAngle(st);
+    const gsE = gsA == null ? 0 : gsA - 3;                       // + = alto
+    const lN = clamp(-ang/5, -1, 1), gN = clamp(gsE/1.5, -1, 1);
+    const worst = Math.max(Math.abs(ang)/5, Math.abs(gsE)/1.5);
+    const col = worst < 0.3 ? '#3fd17f' : worst < 0.7 ? '#ffb41f' : '#ff5a4a';
+    drawCross(lN, gN, col);
+    const lm = Math.round(Math.abs(st.z));
+    la.loc.className = 'laTx ' + (Math.abs(ang) < 1.5 ? 'ok' : Math.abs(ang) < 3.5 ? 'mid' : 'bad');
+    la.loc.textContent = Math.abs(ang) < 1.0 ? 'EN EJE' : (st.z > 0 ? '◄ IZQUIERDA ' : 'DERECHA ► ') + lm + ' m';
+    la.gs.className = 'laTx ' + (Math.abs(gsE) < 0.5 ? 'ok' : Math.abs(gsE) < 1.0 ? 'mid' : 'bad');
+    la.gs.textContent = gsA == null ? '' : (Math.abs(gsE) < 0.3 ? 'EN SENDA ' : gsE > 0 ? 'ALTO ▼ ' : 'BAJO ▲ ') + gsA.toFixed(1).replace('.',',') + '° / 3°';
+    la.dist.textContent = (dx/1000).toFixed(1).replace('.',',') + ' km · RUMBO ' + String(Math.round(hdgOf(st))%360).padStart(3,'0') + '°';
+  }
+  function essUpdate(st){
+    ess.ias.textContent = Math.round(st.iasKt); ess.alt.textContent = Math.round(st.altFt/10)*10;
+    ess.vs.textContent = Math.round(st.vsFpm/10)*10; ess.hdg.textContent = String(Math.round(hdgOf(st))%360).padStart(3,'0');
+    ess.thr.textContent = Math.round((ac.controls.throttle||0)*100) + '% · ' + (($('valFlap')||{}).textContent||'');
+  }
+  function vibe(st, now){
+    if(!Settings.d.aVib || !navigator.vibrate || paused) return;
+    if((st.stallWarn || st.stalled) && !st.onGround && now - lastVib > 700){ navigator.vibrate([90,50,90]); lastVib = now; }
+    if(prevGround === false && st.onGround){ navigator.vibrate(prevVs < -450 ? [140] : [45]); }
+    prevGround = !!st.onGround; prevVs = st.vsFpm;
+  }
+  function applyMode(){
+    const m = Settings.d.aOne || 'off';
+    document.body.classList.toggle('one', m !== 'off'); document.body.classList.toggle('oneL', m === 'left');
+    const b = $('btnOne'); if(b){ b.classList.toggle('on', m !== 'off'); b.textContent = m==='off' ? '1 MANO' : m==='right' ? '1 MANO ▶' : '◀ 1 MANO'; }
+    try{ resizeAll(); }catch(e){}
+  }
+  function cycleOne(){
+    const o = ['off','right','left']; const n = o[(o.indexOf(Settings.d.aOne||'off')+1)%3];
+    Settings.d.aOne = n;
+    if(n !== 'off'){ Settings.d.aCoord = true; Settings.d.aLevel = true; }   // sin pedales, el timón automático hace falta
+    Settings.save(); applyMode(); try{ ASSIST.ui(); }catch(e){}
+  }
+  function init(){
+    inited = true; css(); dom(); applyMode();
+    const _a = Settings.apply.bind(Settings); Settings.apply = function(){ _a(); applyMode(); };
+    const b = $('btnOne'); if(b) b.addEventListener('click', cycleOne);
+    const pt = $('pauseTag'); if(pt) pt.addEventListener('click', ()=>{ if(paused) togglePause(); });
+    const auto = ()=>{ if(Settings.d.aPause && !paused && Lsn.state !== 'brief' && Lsn.state !== 'done'){ setPaused(true); const t = $('pauseTag'); if(t) t.textContent = 'PAUSA · toca para seguir'; } };
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden) auto(); });
+    window.addEventListener('pagehide', auto);
+  }
+  function tick(st){
+    if(!inited) init();
+    const now = performance.now();
+    if(!paused){ const t = $('pauseTag'); if(t && t.textContent !== 'PAUSA') t.textContent = 'PAUSA'; }
+    vibe(st, now);
+    if(now < tNext) return; tNext = now + 160;
+    landUpdate(st);
+    if(document.body.classList.contains('one')) essUpdate(st);
+  }
+  function setGfx(low){ try{ if(low) localStorage.setItem(GFXKEY,'low'); else localStorage.removeItem(GFXKEY); }catch(e){} location.reload(); }
+  return { tick, cycleOne, setGfx, init, applyMode };
+})();
+
 function applyFeel(dt){
   const f = feel, c = ac.controls;
+  const A = ASSIST.step(dt);
   f.surf.elevator = feelActuate(f.surf.elevator,
-      clamp(feelShape(f.cmd.elevator) + f.trim.elevator, -1, 1),
+      clamp(feelShape(f.cmd.elevator*A.g) + f.trim.elevator, -1, 1),
       f.rate.elevator, f.tau, dt);
-  f.surf.aileron = feelActuate(f.surf.aileron, feelShape(f.cmd.aileron),
+  f.surf.aileron = feelActuate(f.surf.aileron, clamp(feelShape(f.cmd.aileron*A.g*A.lim) + A.ail, -1, 1),
       f.rate.aileron, f.tau*0.9, dt);
-  f.surf.rudder = feelActuate(f.surf.rudder, feelShape(f.cmd.rudder),
+  f.surf.rudder = feelActuate(f.surf.rudder, clamp(feelShape(f.cmd.rudder*A.g) + A.rud, -1, 1),
       f.rate.rudder, f.tau*0.85, dt);
   f.surf.throttle = feelActuate(f.surf.throttle, clamp(f.cmd.throttle,0,1),
       f.rate.throttle, 0.08, dt);
@@ -4094,6 +4518,7 @@ const Info = {
 
 function loop(now){
   requestAnimationFrame(loop);
+  if(GFXLOW){ if(now - (loop._t||0) < 30) return; loop._t = now; }
 
   let dt = (now - last)/1000;
   last = now;
@@ -4126,6 +4551,8 @@ function loop(now){
   }
   if(!lastState) lastState = ac.state();
   updatePapi(lastState);
+  ASSIST.ui();
+  TOUCH.tick(lastState);
   if(!paused) apt.update(dt);
   Snd.update(lastState, paused);
 
@@ -4202,19 +4629,26 @@ function sizeGauges(){
   document.documentElement.style.setProperty('--gs', g + 'px');
   gp.style.gap = gap + 'px'; gp.style.padding = pad + 'px';
 }
+/* Campo de visión: 62° vertical como máximo, pero nunca más de 82° horizontales (evita la deformación en monitores y tele) */
+function fitFov(a){
+  const v = 62, hMax = 82, h = 2*Math.atan(Math.tan(v*Math.PI/360)*a)*180/Math.PI;
+  return h > hMax ? 2*Math.atan(Math.tan(hMax*Math.PI/360)/a)*180/Math.PI : v;
+}
 function resizeAll(){
   sizeGauges();
   updateStickGeom();
   const wrap = $('cockpitWrap');
   const w = Math.max(1, wrap.clientWidth);
   const h = Math.max(1, wrap.clientHeight);
-  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const dpr = gfxDpr();
 
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
 
   camera.aspect = w/h;
+  camera.fov = fitFov(w/h);
   camera.updateProjectionMatrix();
+  cockpitNose.scale.setScalar(Math.tan(camera.fov*Math.PI/360)/Math.tan(31*Math.PI/180));   // la cabina conserva su encuadre
 
   $('mapToggle').style.top = ($('mapBox').offsetHeight + 12) + 'px';
   $('btnViewFloat').style.top = $('mapToggle').style.top;
@@ -4525,9 +4959,20 @@ function closeDebrief(){ $('debrief').style.display = 'none'; }
    ========================================================================== */
 const TOL = { s:1, tdFpm:250 };
 const P0 = { Tstat:P.Tstat, Pmax:P.Pmax, CD0:P.CD0 };
+/* Aeródromos reales (OpenAIP CC BY-NC 4.0, vía Airfield Directory): solo cambian la densidad del aire */
+const AERO = {
+  proc:{n:'Procedural (nivel del mar)', ft:0,    m:0,     info:''},
+  leas:{n:'LEAS Asturias (416 ft)',      ft:416,  m:126.8, info:'pista 11/29, 2205×45 m, asfalto'},
+  lezl:{n:'LEZL Sevilla San Pablo (111 ft)', ft:111, m:33.8, info:'pista 09/27, 3364×45 m, asfalto'},
+  lezg:{n:'LEZG Zaragoza (862 ft)',      ft:862,  m:262.7, info:'pistas 12R/30L 3718 m y 12L/30R 3032 m'},
+  legr:{n:'LEGR Granada-Jaén (1860 ft)', ft:1860, m:566.9, info:'pista 09/27, 2900×45 m'},
+  lemd:{n:'LEMD Madrid-Barajas (1998 ft)', ft:1998, m:609.0, info:'4 pistas, 3500–4179 m'},
+  levd:{n:'LEVD Valladolid (2775 ft)',   ft:2775, m:845.8, info:'pista 05/23, 3005×45 m'}
+};
+const COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);   // móvil/tableta: ayudas activas por defecto
 const Settings = {
-  d:{ sens:1, dead:0.035, sound:true, hud:true, turb:0, power:1, drag:1, warn:3.2,
-      tolScale:1, tdFpm:250, invRoll:false, invPitch:false, stick:true, ellipse:true },
+  d:{ sens:1, dead:0.035, sound:true, hud:true, turb:0, power:1, drag:1, warn:2.6,
+      tolScale:1, tdFpm:250, aero:'proc', aLand:COARSE, aPause:true, aVib:true, aOne:'off', gDead:2, aCoord:COARSE, aLevel:COARSE, aTrim:COARSE, aSpd:COARSE, invRoll:false, invPitch:false, stick:true, ellipse:true },
   load(){ try{ Object.assign(this.d, JSON.parse(localStorage.getItem('arrow2_settings')||'{}')); }catch(e){} },
   save(){ try{ localStorage.setItem('arrow2_settings', JSON.stringify(this.d)); }catch(e){} },
   apply(){
@@ -4536,6 +4981,7 @@ const Settings = {
     if(typeof applyStickStyle === 'function') applyStickStyle();
     P.Tstat = P0.Tstat*d.power; P.Pmax = P0.Pmax*d.power; P.CD0 = P0.CD0*d.drag;
     P.warnMargin = d.warn*DEG;
+    P.elevM = (AERO[d.aero]||AERO.proc).m;
     TOL.s = d.tolScale; TOL.tdFpm = d.tdFpm;
     hudVisible = d.hud;
     if(ac) ac.turbLevel = d.turb;
@@ -4568,9 +5014,34 @@ const Settings = {
     toggle('Mando elíptico (volante dibujado)','ellipse');
     toggle('Mando circular (botón en aro)','stick');
     toggle('HUD en cabina','hud'); toggle('Sonido','sound');
+    h('Ayudas de pilotaje (se apagan en las lecciones)');
+    toggle('Timón automático (coordinación)','aCoord'); toggle('Alas niveladas al soltar','aLevel');
+    toggle('Compensador automático','aTrim'); toggle('Mandos más suaves a velocidad alta','aSpd');
     h('Giroscopio del móvil');
+    slider('Zona muerta del giroscopio','gDead',0,8,0.5,'°');
     toggle('Invertir alabeo','invRoll'); toggle('Invertir cabeceo','invPitch');
+    h('Aterrizaje y manejo táctil');
+    toggle('Ayuda visual de aproximación (senda, eje, velocidad objetivo)','aLand');
+    toggle('Pausar solo al salir de la app o con una llamada','aPause');
+    toggle('Vibración en pérdida y toma (solo Android; iPhone no la permite)','aVib');
+    { const w = document.createElement('label'); w.className = 'setRow';
+      w.innerHTML = '<span>Modo una mano</span><select><option value="off">Desactivado</option><option value="right">Mano derecha</option><option value="left">Mano izquierda</option></select>';
+      const sl = w.querySelector('select'); sl.value = self.d.aOne || 'off';
+      sl.addEventListener('change', ()=>{ self.d.aOne = sl.value; if(sl.value!=='off'){ self.d.aCoord = true; self.d.aLevel = true; } self.apply(); self.save(); });
+      el.appendChild(w); }
+    { const w = document.createElement('label'); w.className = 'setRow chk';
+      w.innerHTML = '<input type="checkbox"><span>Gráficos bajos (menos calor y batería; recarga la página)</span>';
+      const inp = w.querySelector('input'); inp.checked = !!GFXLOW;
+      inp.addEventListener('change', ()=> TOUCH.setGfx(inp.checked));
+      el.appendChild(w); }
     h('Ambiente');
+    { const w = document.createElement('label'); w.className = 'setRow';
+      w.innerHTML = '<span>Aeródromo</span><select>'+Object.keys(AERO).map(k=>'<option value="'+k+'">'+AERO[k].n+'</option>').join('')+'</select>';
+      const sl = w.querySelector('select'); sl.value = self.d.aero || 'proc';
+      const n = document.createElement('div'); n.style.cssText = 'font-size:.74rem;color:#8a9aab;line-height:1.5;margin:-2px 0 10px';
+      const upd = ()=>{ const a = AERO[self.d.aero] || AERO.proc; n.textContent = (a.info ? a.info+'. ' : '')+'Aquí solo cambia la densidad del aire (la altitud mostrada sigue siendo sobre el aeródromo); la pista sigue siendo la del simulador. Pulsa Reset para aplicarlo desde el inicio. Datos: OpenAIP, CC BY-NC 4.0, vía Airfield Directory.'; };
+      sl.addEventListener('change', ()=>{ self.d.aero = sl.value; self.apply(); self.save(); upd(); });
+      upd(); el.appendChild(w); el.appendChild(n); }
     slider('Turbulencia (0 nula · 1 ligera · 2 moderada)','turb',0,2,1,'');
     h('Calibración del modelo (para afinar con un instructor)');
     slider('Potencia del motor','power',0.8,1.2,0.01,'×');
@@ -4886,6 +5357,7 @@ const Gyro = {
     } else {                              // vertical
       rollDeg = e.gamma - G.g0; pitchDeg = e.beta - G.b0;
     }
+    { const dz = +Settings.d.gDead || 0; rollDeg = Math.sign(rollDeg)*Math.max(0, Math.abs(rollDeg)-dz); pitchDeg = Math.sign(pitchDeg)*Math.max(0, Math.abs(pitchDeg)-dz); }
     if(Settings.d.invRoll) rollDeg = -rollDeg;
     if(Settings.d.invPitch) pitchDeg = -pitchDeg;
     G.roll = clamp(rollDeg/30, -1, 1); G.pitch = clamp(pitchDeg/20, -1, 1);

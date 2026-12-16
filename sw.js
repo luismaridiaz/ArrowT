@@ -1,5 +1,5 @@
-const VERSION = 'arrow-v3-21';
-const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+const VERSION = 'arrow-v10';
+const CORE = ['./', './index.html', './three.min.js', './manifest.json', './icon-192.png', './icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'];
 self.addEventListener('install', e=>{
   e.waitUntil(caches.open(VERSION).then(c=> Promise.all(CORE.map(u=>
